@@ -5,25 +5,34 @@ A real-world Spring Boot full stack project to enroll students into courses and 
 ---
 
 ## 🚀 Tech Stack
- Java (JDK 17/21)
-Spring Boot
-Spring MVC
-Thymeleaf
-Spring Data JPA (Hibernate)
-Spring Security
-MySQL
-Maven/Gradle (as per project)
+
+- Java (JDK 17/21)
+- Spring Boot
+- Spring MVC
+- Thymeleaf
+- Spring Data JPA (Hibernate)
+- Spring Security
+- MySQL
+- Maven/Gradle
 
 ---
 
 ## 🔑 Features
+
 ✅ Student CRUD (Create, Read, Update, Delete)
+
 ✅ Server-side form validation
+
 ✅ Pagination + Sorting
+
 ✅ Login & Authorization (Spring Security)
+
 ✅ Global Exception Handling
+
 ✅ DTO + Entity separation (clean architecture)
+
 ✅ Responsive UI with Thymeleaf templates
+
 ✅ Dashboard
 
 ---
