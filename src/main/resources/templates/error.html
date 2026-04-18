@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Error Page</title>
+</head>
+<body>
+
+    <h2>Something went wrong!</h2>
+
+    <p th:if="${message}" th:text="${message}"></p>
+    <p th:unless="${message}">Unknown error occurred.</p>
+
+    <a href="/dashboard">Go Back</a>
+
+</body>
+</html>
