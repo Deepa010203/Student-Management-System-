@@ -92,11 +92,10 @@
                                 <td th:text="${student.totalFee}"></td>
 
                                 <td>
-                                    <a th:href="@{/enrollments/getStudentEnrollmentDetails/{id}(id=${student.studentId}, source='enrollments')}"
-                                       class="btn btn-sm btn-info text-white"
-                                       title="View">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
+                                    <a th:href="@{/enrollments/{id}(id=${student.studentId})}"
+   class="btn btn-sm btn-info text-white">
+    <i class="bi bi-eye"></i>
+</a>
                                 </td>
 
                             </tr>

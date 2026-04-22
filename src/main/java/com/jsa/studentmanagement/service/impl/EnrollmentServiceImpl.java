@@ -1,6 +1,7 @@
 package com.jsa.studentmanagement.service.impl;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -57,9 +58,8 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             Courses course = courseRepository.findById(courseId)
                     .orElseThrow(() -> new RuntimeException("Course not found"));
 
-            boolean exists =
-                    enrollmentRepository.existsByStudent_IdAndCourse_Id(
-                            student.getId(), course.getId());
+            boolean exists = enrollmentRepository
+                    .existsByStudent_IdAndCourse_Id(student.getId(), course.getId());
 
             if (exists) continue;
 
@@ -82,7 +82,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
                 .map(this::mapToDTO);
     }
 
-    // ================= DETAILS =================
+    // ================= DETAILS BY STUDENT =================
     @Override
     public EnrollmentSummaryDTO findEnrolledStudentCourseDetails(Long studentId) {
 
@@ -112,6 +112,39 @@ public class EnrollmentServiceImpl implements EnrollmentService {
         return studentRepository.findEnrolledStudents(pr)
                 .map(this::mapToDTO)
                 .getContent();
+    }
+
+    // ================= SINGLE ENROLLMENT DETAILS =================
+    @Override
+    public EnrollmentSummaryDTO getEnrollmentDetails(Long id) {
+
+        Enrollment enrollment = enrollmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Enrollment not found"));
+
+        EnrollmentSummaryDTO dto = new EnrollmentSummaryDTO();
+
+        Students student = enrollment.getStudent();
+
+        dto.setStudentId(student.getId());
+        dto.setStudentName(student.getFirstName() + " " + student.getLastName());
+        dto.setEmail(student.getEmail());
+
+        Courses course = enrollment.getCourse();
+
+        CourseDTO courseDTO = new CourseDTO();
+        courseDTO.setId(course.getId());
+        courseDTO.setCourseName(course.getCourseName());   // ✅ FIXED
+        courseDTO.setDescription(course.getDescription()); // ✅ FIXED
+        courseDTO.setFee(course.getFee());
+
+        List<CourseDTO> list = new ArrayList<>();
+        list.add(courseDTO);
+
+        dto.setCourseList(list);
+        dto.setCourseCount(1);
+        dto.setTotalFee(course.getFee());
+
+        return dto;
     }
 
     // ================= MAPPER =================

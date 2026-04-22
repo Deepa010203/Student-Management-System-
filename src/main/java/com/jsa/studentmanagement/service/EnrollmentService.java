@@ -10,7 +10,7 @@ import com.jsa.studentmanagement.dto.EnrollmentSummaryDTO;
 
 
 public interface EnrollmentService {
-	
+	public EnrollmentSummaryDTO getEnrollmentDetails(Long id);
 	void enrollStudentToCourses(EnrollmentDTO enrollmentDTO);
 	
 	Page<EnrollmentSummaryDTO> getEnrolledStudents(int page, int size);

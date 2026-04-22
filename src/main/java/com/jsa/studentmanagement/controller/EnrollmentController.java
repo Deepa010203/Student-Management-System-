@@ -35,7 +35,7 @@ public class EnrollmentController {
         this.enrollmentService = enrollmentService;
     }
 
-    // OPEN ENROLL PAGE
+    // ================= OPEN ENROLL PAGE =================
     @GetMapping("/showEnroll")
     public String showEnroll(Model model) {
 
@@ -46,13 +46,13 @@ public class EnrollmentController {
         return "enroll-course";
     }
 
-    // OPTIONAL: FIXED ROUTE YOU WERE MISSING
+    // ================= REDIRECT =================
     @GetMapping("/enroll")
     public String redirectEnroll() {
         return "redirect:/enrollments/showEnroll";
     }
 
-    // ENROLL STUDENT
+    // ================= ENROLL =================
     @PostMapping("/enrollCourse")
     public String enrollCourse(@Valid @ModelAttribute("enrollmentDto") EnrollmentDTO enrollmentDTO,
                                BindingResult bindingResult,
@@ -81,7 +81,22 @@ public class EnrollmentController {
         return "redirect:/enrollments/enrollmentList";
     }
 
-    // LIST
+    // ================= DETAILS (FIXED) =================
+    @GetMapping("/{id}")
+    public String getEnrollmentDetails(@PathVariable Long id,
+                                       @RequestParam(required = false) String source,
+                                       Model model) {
+
+        EnrollmentSummaryDTO details =
+                enrollmentService.getEnrollmentDetails(id); // ✅ correct method
+
+        model.addAttribute("enrollmentSummaryDTO", details); // ✅ correct name
+        model.addAttribute("source", source);
+
+        return "enrollment-details";
+    }
+
+    // ================= LIST =================
     @GetMapping("/enrollmentList")
     public String enrollmentList(@RequestParam(defaultValue = "0") int page,
                                  @RequestParam(defaultValue = "3") int size,
